@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="古建慧眼演示档案，查看履坦徐氏民居的构件、点云和体检记录。">
-<meta name="theme-color" content="#202728">
+<meta name="theme-color" content="#f8f0e5">
 <title>履坦徐氏民居 · 古建慧眼体检档案</title>
 <link rel="stylesheet" href="./archive-ui.css">
+<link rel="stylesheet" href="./heritage-layout.css">
 <script defer src="./scene-v2.js"></script>
 <script defer src="./viewer-v2.js?v=3"></script>
 </head>
@@ -20,16 +21,24 @@
 </div>
 </header>
 <main class="shell" id="top">
-<section class="record" aria-labelledby="site-title">
+<div class="stage" id="stage">
+<canvas id="reference" aria-label="当前渲染效果图" role="img"></canvas>
+<canvas id="model" aria-label="使用方向键旋转和加减键缩放的三维模型" tabindex="0" hidden></canvas>
+<button id="pin" class="pin" type="button" aria-label="查看 S-01 木梁表面伤痕" hidden><span class="pin-disc"></span><strong>S-01</strong></button>
+<button id="wallPin" class="pin thermal-pin" type="button" aria-label="查看 IR-02 外墙红外异常" hidden><span class="pin-disc"></span><strong>IR-02</strong></button>
 <div class="record-text">
 <h1 id="site-title">履坦徐氏民居</h1>
 <p class="record-meta">案例参照<span aria-hidden="true"></span>佑启良模大厅</p>
 </div>
-<p class="record-id"><span>GH-001</span><span>公开演示档案</span></p>
-</section>
+<div class="controls" aria-label="模型操作" hidden>
+<button id="zoomOut" type="button" aria-label="缩小">−</button>
+<button id="zoomIn" type="button" aria-label="放大">+</button>
+<button id="reset" type="button">复位</button>
+</div>
+</div>
 <div class="workspace">
-<section class="model panel" aria-labelledby="model-title">
-<div class="panel-top"><div><h2 id="model-title">建筑与体检视图</h2><p id="view-desc"></p></div></div>
+<section class="model panel" id="model-panel" aria-labelledby="model-title">
+<div class="panel-top"><div><h2 id="model-title">建筑与体检视图</h2><p id="view-desc"></p></div><p class="record-id"><span>GH-001</span><span>公开演示档案</span></p></div>
 <div class="modes" aria-label="切换视图">
 <button class="mode" data-mode="overall" aria-pressed="true"><i class="mode-icon hall-icon" aria-hidden="true"></i>整栋渲染</button>
 <button class="mode" data-mode="cut" aria-pressed="false"><i class="mode-icon section-icon" aria-hidden="true"></i>透视剖切</button>
@@ -40,21 +49,10 @@
 <button type="button" data-display="reference" aria-pressed="true">渲染效果</button>
 <button type="button" data-display="orbit" aria-pressed="false">交互模型</button>
 </div><span id="modeProjection"></span></div>
-<div class="stage" id="stage">
-<canvas id="reference" aria-label="当前渲染效果图" role="img"></canvas>
-<canvas id="model" aria-label="使用方向键旋转和加减键缩放的三维模型" tabindex="0" hidden></canvas>
-<button id="pin" class="pin" type="button" aria-label="查看 S-01 木梁表面伤痕" hidden><span class="pin-disc"></span><strong>S-01</strong></button>
-<button id="wallPin" class="pin thermal-pin" type="button" aria-label="查看 IR-02 外墙红外异常" hidden><span class="pin-disc"></span><strong>IR-02</strong></button>
-<div class="controls" aria-label="模型操作" hidden>
-<button id="zoomOut" type="button" aria-label="缩小">−</button>
-<button id="zoomIn" type="button" aria-label="放大">+</button>
-<button id="reset" type="button">复位</button>
-</div>
-</div>
 <div class="model-meta"><span id="view-hint">点击标记查看局部</span><a href="./GH001-v2-overall.ifc" download id="downloadModel">下载 IFC</a></div>
 <noscript><p class="meta-note">请启用 JavaScript 查看模型和病害对照。</p></noscript>
 </section>
-<aside class="panel defect-card" aria-labelledby="defect-title">
+<aside class="panel defect-card" id="findings" aria-labelledby="defect-title">
 <h2 id="defect-title">病害记录</h2>
 <article class="finding wood-finding">
 <div class="defect-head"><h3><small>S-01 · B-01 大梁</small>木梁表面伤痕</h3><span class="status">待复核</span></div>
@@ -71,7 +69,7 @@
 </aside>
 </div>
 <div class="lower">
-<section class="panel archive" aria-labelledby="history-title">
+<section class="panel archive" id="history" aria-labelledby="history-title">
 <h2 id="history-title">体检记录</h2>
 <div class="timeline-item"><span class="timeline-dot"></span><div><strong>建档与首次检查（演示）</strong><p>S-01 / 大梁 · IR-02 / 侧外墙</p></div><span class="status">待复核</span></div>
 <div class="timeline-item"><span class="timeline-dot pending"></span><div><strong>计划复查</strong><p>时间待安排 · 使用同一编号追加记录</p></div></div>
@@ -88,6 +86,11 @@
 </div>
 <footer class="footer"><span>古建慧眼 · 一建筑一数字身份证</span><a href="https://town.zjol.com.cn/czjsb/202604/t20260417_31612257.shtml" target="_blank" rel="noopener">公开案例资料</a></footer>
 </main>
+<nav class="archive-nav" aria-label="档案导航">
+<a href="#top"><i class="nav-icon nav-model" aria-hidden="true"></i>建筑档案</a>
+<a href="#findings"><i class="nav-icon nav-findings" aria-hidden="true"></i>病害记录</a>
+<a href="#history"><i class="nav-icon nav-history" aria-hidden="true"></i>体检记录</a>
+</nav>
 <dialog id="detail" class="dialog" aria-labelledby="detail-title">
 <div class="dialog-heading"><div><p class="eyebrow" id="detail-element"></p><h2 id="detail-title"></h2></div><button class="x" type="button" data-close aria-label="关闭">×</button></div>
 <div class="detail-tabs" id="detail-tabs" aria-label="查看对照图"></div>
