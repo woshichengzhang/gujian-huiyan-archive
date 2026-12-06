@@ -166,7 +166,7 @@ function initializeRenderer() {
     const button=$('[data-display="orbit"]');
     button.disabled=true;
     setDisplay("reference");
-    $("#view-hint").textContent="此设备可查看 PPT 对照";
+    $("#view-hint").textContent="此设备可查看渲染效果";
     return null;
   }
 }
@@ -374,7 +374,7 @@ function setDisplay(display) {
   $(".controls").hidden=display!=="orbit";
   stage.classList.toggle("is-orbit",display==="orbit");
   for(const button of $$("[data-display]")) button.setAttribute("aria-pressed",String(button.dataset.display===display));
-  $("#modeProjection").textContent=display==="orbit"?"可旋转的三维模型":"PPT 同图对照";
+  $("#modeProjection").textContent=display==="orbit"?"可旋转的三维模型":"固定视角";
   $("#view-hint").textContent=display==="orbit"?"拖动旋转 · 双指缩放":"点击标记查看局部";
   schedule();
 }

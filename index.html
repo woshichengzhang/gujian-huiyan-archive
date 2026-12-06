@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="古建慧眼演示档案，查看履坦徐氏民居的构件、点云和体检记录。">
-<meta name="theme-color" content="#f4f2eb">
+<meta name="theme-color" content="#202728">
 <title>履坦徐氏民居 · 古建慧眼体检档案</title>
-<link rel="stylesheet" href="./style.css?v=2">
+<link rel="stylesheet" href="./archive-ui.css">
 <script defer src="./scene-v2.js"></script>
-<script defer src="./viewer-v2.js"></script>
+<script defer src="./viewer-v2.js?v=3"></script>
 </head>
 <body>
 <header class="masthead">
@@ -16,36 +16,32 @@
 <a class="brand" href="#top" aria-label="古建慧眼，返回页面顶部">
 <span class="seal" aria-hidden="true">慧</span><span><strong>古建慧眼</strong><small>古建筑数字体检档案</small></span>
 </a>
-<button type="button" id="share" class="action outline">分享档案</button>
+<button type="button" id="share" class="action outline"><i class="icon share-icon" aria-hidden="true"></i>分享档案</button>
 </div>
 </header>
 <main class="shell" id="top">
 <section class="record" aria-labelledby="site-title">
 <div class="record-text">
-<p class="eyebrow">公开演示档案 · GH-001</p>
 <h1 id="site-title">履坦徐氏民居</h1>
-<p class="record-meta">浙江省金华市武义县履坦镇<span>·</span>案例参照：佑启良模大厅</p>
+<p class="record-meta">案例参照<span aria-hidden="true"></span>佑启良模大厅</p>
 </div>
-<div class="inspect-date">
-<span>检查时间（演示）</span>
-<time datetime="2026-12-06T09:30:00+08:00">2026.12.06 <small>09:30</small></time>
-</div>
+<p class="record-id"><span>GH-001</span><span>公开演示档案</span></p>
 </section>
 <div class="workspace">
 <section class="model panel" aria-labelledby="model-title">
 <div class="panel-top"><div><h2 id="model-title">建筑与体检视图</h2><p id="view-desc"></p></div></div>
 <div class="modes" aria-label="切换视图">
-<button class="mode" data-mode="overall" aria-pressed="true">整栋渲染</button>
-<button class="mode" data-mode="cut" aria-pressed="false">透视剖切</button>
-<button class="mode" data-mode="cloud" aria-pressed="false">配准点云</button>
-<button class="mode" data-mode="thermal" aria-pressed="false">外墙红外</button>
+<button class="mode" data-mode="overall" aria-pressed="true"><i class="mode-icon hall-icon" aria-hidden="true"></i>整栋渲染</button>
+<button class="mode" data-mode="cut" aria-pressed="false"><i class="mode-icon section-icon" aria-hidden="true"></i>透视剖切</button>
+<button class="mode" data-mode="cloud" aria-pressed="false"><i class="mode-icon cloud-icon" aria-hidden="true"></i>配准点云</button>
+<button class="mode" data-mode="thermal" aria-pressed="false"><i class="mode-icon thermal-icon" aria-hidden="true"></i>外墙红外</button>
 </div>
 <div class="view-tools"><div class="view-switch" aria-label="显示方式">
-<button type="button" data-display="reference" aria-pressed="true">PPT 对照</button>
+<button type="button" data-display="reference" aria-pressed="true">渲染效果</button>
 <button type="button" data-display="orbit" aria-pressed="false">交互模型</button>
 </div><span id="modeProjection"></span></div>
 <div class="stage" id="stage">
-<canvas id="reference" aria-label="当前 PPT 对照图" role="img"></canvas>
+<canvas id="reference" aria-label="当前渲染效果图" role="img"></canvas>
 <canvas id="model" aria-label="使用方向键旋转和加减键缩放的三维模型" tabindex="0" hidden></canvas>
 <button id="pin" class="pin" type="button" aria-label="查看 S-01 木梁表面伤痕" hidden><span class="pin-disc"></span><strong>S-01</strong></button>
 <button id="wallPin" class="pin thermal-pin" type="button" aria-label="查看 IR-02 外墙红外异常" hidden><span class="pin-disc"></span><strong>IR-02</strong></button>
@@ -55,18 +51,18 @@
 <button id="reset" type="button">复位</button>
 </div>
 </div>
-<div class="model-meta"><span id="view-hint">PPT 原图同视角</span><a href="./GH001-v2-overall.ifc" download id="downloadModel">下载 IFC</a></div>
+<div class="model-meta"><span id="view-hint">点击标记查看局部</span><a href="./GH001-v2-overall.ifc" download id="downloadModel">下载 IFC</a></div>
 <noscript><p class="meta-note">请启用 JavaScript 查看模型和病害对照。</p></noscript>
 </section>
 <aside class="panel defect-card" aria-labelledby="defect-title">
 <h2 id="defect-title">病害记录</h2>
-<article class="finding">
+<article class="finding wood-finding">
 <div class="defect-head"><h3><small>S-01 · B-01 大梁</small>木梁表面伤痕</h3><span class="status">待复核</span></div>
 <button type="button" class="defect-photo" data-open="wood" aria-label="查看 S-01 伤痕对照"><span class="crop" data-crop="beamVisual" aria-hidden="true"></span><span class="photo-label">查看对照</span></button>
 <p>梁端靠近柱头，记录可见伤痕的位置与外观。</p>
 <button type="button" class="text-action" data-locate="wood">在模型中定位 S-01</button>
 </article>
-<article class="finding">
+<article class="finding wall-finding">
 <div class="defect-head"><h3><small>IR-02 · W-02 侧外墙</small>外墙红外异常</h3><span class="status">模拟</span></div>
 <button type="button" class="defect-photo" data-open="wall" aria-label="查看 IR-02 红外对照"><span class="crop" data-crop="wallHeat" aria-hidden="true"></span><span class="photo-label">查看对照</span></button>
 <p>右侧阶梯砖墙下段存在示意热斑，记录区域以便复查。</p>
@@ -77,7 +73,7 @@
 <div class="lower">
 <section class="panel archive" aria-labelledby="history-title">
 <h2 id="history-title">体检记录</h2>
-<div class="timeline-item"><span class="timeline-dot"></span><div><strong>建档与首次检查（演示）</strong><p><time datetime="2026-12-06T09:30:00+08:00">2026-12-06 09:30</time> · S-01 / 大梁 · IR-02 / 侧外墙</p></div><span class="status">待复核</span></div>
+<div class="timeline-item"><span class="timeline-dot"></span><div><strong>建档与首次检查（演示）</strong><p>S-01 / 大梁 · IR-02 / 侧外墙</p></div><span class="status">待复核</span></div>
 <div class="timeline-item"><span class="timeline-dot pending"></span><div><strong>计划复查</strong><p>时间待安排 · 使用同一编号追加记录</p></div></div>
 </section>
 <section class="panel archive" aria-labelledby="docs-title">
@@ -87,7 +83,7 @@
 <li><a href="./GH001-v2-cutaway.ifc" download>透视剖切模型 <span>IFC2×3</span></a></li>
 <li><a href="./GH001-v2-cloud.ply" download>表面点云 <span>PLY</span></a></li>
 </ul>
-<p class="meta-note">IFC 为 Revit 可导入的交换文件。建筑依据 PPT 图示重建。点云为模型表面模拟采样，红外为模拟伪彩，检查时间为演示。</p>
+<p class="meta-note">IFC 为 Revit 可导入的交换文件。建筑依据 PPT 图示重建。点云为模型表面模拟采样，红外为模拟伪彩。</p>
 </section>
 </div>
 <footer class="footer"><span>古建慧眼 · 一建筑一数字身份证</span><a href="https://town.zjol.com.cn/czjsb/202604/t20260417_31612257.shtml" target="_blank" rel="noopener">公开案例资料</a></footer>
