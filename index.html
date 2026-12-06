@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="古建慧眼演示档案，查看履坦徐氏民居的构件、点云和体检记录。">
+<meta name="theme-color" content="#f4f2eb">
+<title>履坦徐氏民居 · 古建慧眼体检档案</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="./scene-data.js"></script>
+<script defer src="./viewer.js"></script>
+</head>
+<body>
+<header class="masthead">
+<div class="shell masthead-inner">
+<a class="brand" href="#top" aria-label="古建慧眼，返回页面顶部">
+<span class="seal" aria-hidden="true">慧</span><span><strong>古建慧眼</strong><small>古建筑数字体检档案</small></span>
+</a>
+<button type="button" id="share" class="action outline">分享档案</button>
+</div>
+</header>
+<main class="shell" id="top">
+<section class="record" aria-labelledby="site-title">
+<div class="record-text">
+<p class="eyebrow">公开演示档案 · GH-001</p>
+<h1 id="site-title">履坦徐氏民居</h1>
+<p class="record-meta">浙江省金华市武义县履坦镇<span>·</span>案例参照：佑启良模大厅</p>
+</div>
+<div class="inspect-date">
+<span>检查时间（演示）</span>
+<time datetime="2026-12-06T09:30:00+08:00">2026.12.06 <small>09:30</small></time>
+</div>
+</section>
+<div class="workspace">
+<section class="model panel" aria-labelledby="model-title">
+<div class="panel-top"><div><h2 id="model-title">三维体检视图</h2><p id="view-desc">建筑外观与构件分区</p></div><span class="legend-status"><i></i>病害定位</span></div>
+<div class="modes" aria-label="切换模型">
+<button class="mode" data-mode="overall" aria-pressed="true">建筑模型</button>
+<button class="mode" data-mode="cut" aria-pressed="false">透视剖切</button>
+<button class="mode" data-mode="cloud" aria-pressed="false">点云模型</button>
+</div>
+<div class="stage" id="stage">
+<div class="canvas-caption"><span id="modeName">建筑模型</span><small id="modeProjection">轴测 · 演示几何</small></div>
+<canvas id="model" aria-label="可使用方向键旋转和加减键缩放的三维模型" tabindex="0"></canvas>
+<button id="pin" class="pin" type="button" aria-label="查看 S-01 木梁表面伤痕"><span class="pin-disc"></span><strong>S-01</strong></button>
+<div id="orientation" class="orientation" aria-hidden="true">Z<br>↗　X</div>
+<div class="controls" aria-label="模型操作">
+<button id="zoomOut" type="button" aria-label="缩小">−</button>
+<button id="zoomIn" type="button" aria-label="放大">+</button>
+<button id="reset" type="button">复位</button>
+</div>
+</div>
+<div class="model-meta"><span>拖动旋转 · 双指缩放</span><a href="./GH001-Revit-compatible-overall.ifc" download id="downloadModel">下载 IFC 模型</a></div>
+<noscript><p class="meta-note">启用 JavaScript 后可操作三维模型。页面下方可直接查看病害记录。</p></noscript>
+</section>
+<aside class="panel defect-card" aria-labelledby="defect-title">
+<div class="defect-head"><p class="eyebrow">病害记录 S-01</p><span class="status">待复核</span></div>
+<h2 id="defect-title">木梁表面伤痕</h2>
+<button type="button" id="detailPhoto" class="defect-photo" aria-label="放大查看 S-01 伤痕"><img src="./S01-visual.jpg" alt="用于演示的木梁表面伤痕与柱头局部"><span>放大查看</span></button>
+<dl class="fields">
+<div><dt>对应构件</dt><dd>B-01 · 大梁</dd></div>
+<div><dt>检查部位</dt><dd>梁端外侧，靠近柱头</dd></div>
+<div><dt>本次记录</dt><dd>局部可见表面擦伤示意</dd></div>
+<div><dt>处理建议</dt><dd>复查尺寸与变化，记录原位影像</dd></div>
+</dl>
+<button type="button" id="locate" class="action primary">在模型中定位 S-01</button>
+</aside>
+</div>
+<div class="lower">
+<section class="panel archive" aria-labelledby="history-title">
+<h2 id="history-title">体检记录</h2>
+<div class="timeline-item"><span class="timeline-dot"></span><div><strong>建档与首次检查（演示）</strong><p><time datetime="2026-12-06T09:30:00+08:00">2026-12-06 09:30</time> · S-01 已与 B-01 构件关联</p></div><span class="status">待复核</span></div>
+<div class="timeline-item"><span class="timeline-dot pending"></span><div><strong>计划复查</strong><p>时间待安排 · 使用同一编号追加记录</p></div></div>
+</section>
+<section class="panel archive" aria-labelledby="docs-title">
+<h2 id="docs-title">档案与文件</h2>
+<ul class="files">
+<li><a href="./GH001-Revit-compatible-overall.ifc" download>建筑模型 <span>IFC2×3</span></a></li>
+<li><a href="./GH001-Revit-compatible-cutaway.ifc" download>透视剖切模型 <span>IFC2×3</span></a></li>
+<li><a href="./GH001-schematic-point-cloud.ply" download>表面点云 <span>PLY</span></a></li>
+</ul>
+<p class="meta-note">IFC 为 Revit 可导入的交换文件。网页模型、点云、伤痕和时间均为演示数据。</p>
+</section>
+</div>
+<footer class="footer"><span>古建慧眼 · 一建筑一数字身份证</span><a href="https://town.zjol.com.cn/czjsb/202604/t20260417_31612257.shtml" target="_blank" rel="noopener">公开案例资料</a></footer>
+</main>
+<dialog id="detail" class="dialog" aria-labelledby="detail-title">
+<div class="dialog-heading"><div><p class="eyebrow">B-01 · 大梁</p><h2 id="detail-title">S-01 木梁表面伤痕</h2></div><button class="x" type="button" data-close aria-label="关闭">×</button></div>
+<div class="detail-tabs" aria-label="伤痕对照">
+<button data-detail="visual" aria-pressed="true">外观</button><button data-detail="cloud" aria-pressed="false">点云定位</button><button data-detail="bim" aria-pressed="false">BIM 标记</button>
+</div>
+<div class="dialog-image"><img id="largePhoto" src="./S01-visual.jpg" alt="演示伤痕外观，位于木梁外侧靠近柱头"><span id="photoMarker" aria-hidden="true">S-01</span></div>
+<p id="detail-caption" class="meta-note">示意伤痕位于梁端外侧。记录位置与影像，现场复查后追加尺寸及状态。</p>
+<button type="button" id="magnify" class="action outline" aria-pressed="false">再放大</button>
+</dialog>
+<dialog id="sharing" class="dialog qr-dialog" aria-labelledby="sharing-title">
+<div class="dialog-heading"><h2 id="sharing-title">扫码查看档案</h2><button class="x" type="button" data-close aria-label="关闭">×</button></div>
+<img id="qrImage" width="228" height="228" alt="扫码打开古建慧眼体检档案" hidden>
+<p id="shareLink" class="meta-note"></p>
+<button class="action primary" type="button" id="copyLink">复制访问链接</button>
+<p class="meta-note" role="status" id="copyStatus"></p>
+</dialog>
+</body>
+</html>
