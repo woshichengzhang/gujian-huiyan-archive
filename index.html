@@ -4,39 +4,42 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="古建慧眼演示档案，查看履坦徐氏民居的构件、点云和体检记录。">
-<meta name="theme-color" content="#f8f0e5">
+<meta name="theme-color" content="#234b40">
 <title>履坦徐氏民居 · 古建慧眼体检档案</title>
 <link rel="stylesheet" href="./archive-ui.css">
 <link rel="stylesheet" href="./heritage-layout.css">
-<script defer src="./scene-v2.js"></script>
-<script defer src="./viewer-v2.js?v=3"></script>
+<link rel="stylesheet" href="./museum-ui.css">
+<script defer src="./scene-v3.js"></script>
+<script defer src="./viewer-v4.js"></script>
+<script defer src="./museum-ui.js"></script>
 </head>
 <body>
 <header class="masthead">
 <div class="shell masthead-inner">
-<a class="brand" href="#top" aria-label="古建慧眼，返回页面顶部">
-<span class="seal" aria-hidden="true">慧</span><span><strong>古建慧眼</strong><small>古建筑数字体检档案</small></span>
-</a>
-<button type="button" id="share" class="action outline"><i class="icon share-icon" aria-hidden="true"></i>分享档案</button>
+<a class="museum-back" id="back-page" href="#top" aria-label="返回建筑档案" hidden></a>
+<a class="brand" href="#top">古建慧眼</a>
+<button type="button" id="share" class="museum-menu" aria-label="分享档案">···</button>
 </div>
 </header>
 <main class="shell" id="top">
+<div id="archive-page">
 <div class="stage" id="stage">
-<canvas id="reference" aria-label="当前渲染效果图" role="img"></canvas>
+<canvas id="reference" aria-label="当前建筑渲染示意图" role="img"></canvas>
 <canvas id="model" aria-label="使用方向键旋转和加减键缩放的三维模型" tabindex="0" hidden></canvas>
 <button id="pin" class="pin" type="button" aria-label="查看 S-01 木梁表面伤痕" hidden><span class="pin-disc"></span><strong>S-01</strong></button>
 <button id="wallPin" class="pin thermal-pin" type="button" aria-label="查看 IR-02 外墙红外异常" hidden><span class="pin-disc"></span><strong>IR-02</strong></button>
 <div class="record-text">
 <h1 id="site-title">履坦徐氏民居</h1>
-<p class="record-meta">案例参照<span aria-hidden="true"></span>佑启良模大厅</p>
+<p class="record-meta">GH-001 <span aria-hidden="true"></span> 公开演示档案</p>
 </div>
+<div id="thermalLegend" class="thermal-legend" hidden><span>相对热响应 · 模拟</span><div><small>低</small><i></i><small>高</small></div></div>
 <div class="controls" aria-label="模型操作" hidden>
 <button id="zoomOut" type="button" aria-label="缩小">−</button>
 <button id="zoomIn" type="button" aria-label="放大">+</button>
 <button id="reset" type="button">复位</button>
 </div>
 </div>
-<div class="workspace">
+<div class="workspace" id="archive-workspace">
 <section class="model panel" id="model-panel" aria-labelledby="model-title">
 <div class="panel-top"><div><h2 id="model-title">建筑与体检视图</h2><p id="view-desc"></p></div><p class="record-id"><span>GH-001</span><span>公开演示档案</span></p></div>
 <div class="modes" aria-label="切换视图">
@@ -48,8 +51,8 @@
 <div class="view-tools"><div class="view-switch" aria-label="显示方式">
 <button type="button" data-display="reference" aria-pressed="true">渲染效果</button>
 <button type="button" data-display="orbit" aria-pressed="false">交互模型</button>
-</div><span id="modeProjection"></span></div>
-<div class="model-meta"><span id="view-hint">点击标记查看局部</span><a href="./GH001-v2-overall.ifc" download id="downloadModel">下载 IFC</a></div>
+</div><button type="button" id="thermalCompare" class="action outline" aria-pressed="true" hidden>显示模型原色</button><span id="modeProjection"></span></div>
+<div class="model-meta"><span id="view-hint">点击标记查看局部</span><a href="./GH001-v3-overall.ifc" download id="downloadModel">下载 IFC</a></div>
 <noscript><p class="meta-note">请启用 JavaScript 查看模型和病害对照。</p></noscript>
 </section>
 <aside class="panel defect-card" id="findings" aria-labelledby="defect-title">
@@ -68,7 +71,7 @@
 </article>
 </aside>
 </div>
-<div class="lower">
+<div class="lower" id="archive-files">
 <section class="panel archive" id="history" aria-labelledby="history-title">
 <h2 id="history-title">体检记录</h2>
 <div class="timeline-item"><span class="timeline-dot"></span><div><strong>建档与首次检查（演示）</strong><p>S-01 / 大梁 · IR-02 / 侧外墙</p></div><span class="status">待复核</span></div>
@@ -77,24 +80,73 @@
 <section class="panel archive" aria-labelledby="docs-title">
 <h2 id="docs-title">档案与文件</h2>
 <ul class="files">
-<li><a href="./GH001-v2-overall.ifc" download>建筑模型 <span>IFC2×3</span></a></li>
-<li><a href="./GH001-v2-cutaway.ifc" download>透视剖切模型 <span>IFC2×3</span></a></li>
-<li><a href="./GH001-v2-cloud.ply" download>表面点云 <span>PLY</span></a></li>
+<li><a href="./GH001-v3-overall.ifc" download>建筑模型 <span>IFC2×3</span></a></li>
+<li><a href="./GH001-v3-cutaway.ifc" download>透视剖切模型 <span>IFC2×3</span></a></li>
+<li><a href="./GH001-v3-cloud.ply" download>表面点云 <span>PLY</span></a></li>
+<li><a href="./GH001-v3-thermal-wall.glb" download>外墙红外模型 <span>GLB</span></a></li>
 </ul>
-<p class="meta-note">IFC 为 Revit 可导入的交换文件。建筑依据 PPT 图示重建。点云为模型表面模拟采样，红外为模拟伪彩。</p>
+<p class="meta-note">IFC 为 Revit 可导入的交换文件。建筑依据参考图重建。点云来自模型表面模拟采样，红外伪彩为模拟相对响应。</p>
 </section>
 </div>
 <footer class="footer"><span>古建慧眼 · 一建筑一数字身份证</span><a href="https://town.zjol.com.cn/czjsb/202604/t20260417_31612257.shtml" target="_blank" rel="noopener">公开案例资料</a></footer>
+</div>
+<section id="inspection-page" class="museum-page" hidden></section>
+<section id="tour-page" class="museum-page" aria-labelledby="tour-title" hidden>
+  <h1 id="tour-title" class="museum-title landscape-title" tabindex="-1">游客导览</h1>
+  <figure class="museum-media tour-hero">
+    <img src="./hall-exterior-photoreal.png" alt="履坦徐氏民居建筑渲染示意" width="1448" height="1086">
+    <div class="crop" role="img" aria-label="履坦徐氏民居透视剖切示意" hidden></div>
+  </figure>
+  <div class="museum-switch" aria-label="建筑导览视图">
+    <button type="button" data-tour-view="exterior" aria-pressed="true">外观</button>
+    <button type="button" data-tour-view="section" aria-pressed="false">剖切</button>
+  </div>
+  <nav class="component-list" aria-label="建筑构件">
+    <a href="#roof" class="museum-frame"><span class="component-thumbnail roof-thumbnail" aria-hidden="true"></span><strong>屋面</strong><i aria-hidden="true"></i></a>
+    <a href="#frame" class="museum-frame"><span class="component-thumbnail frame-thumbnail" aria-hidden="true"></span><strong>梁架</strong><i aria-hidden="true"></i></a>
+    <a href="#masonry" class="museum-frame"><span class="component-thumbnail masonry-thumbnail crop" aria-hidden="true"></span><strong>砖墙</strong><i aria-hidden="true"></i></a>
+  </nav>
+</section>
+<section id="component-page" class="museum-page" aria-labelledby="component-title" hidden>
+  <h1 id="component-title" class="museum-title" tabindex="-1"></h1>
+  <figure class="museum-media component-hero">
+    <div id="component-overview" class="crop" role="img"></div>
+    <a id="component-hotspot" class="component-hotspot" href="#wood">梁架</a>
+  </figure>
+  <div class="museum-frame component-info">
+    <div class="component-heading"><h2 id="component-name"></h2><a id="component-link" class="museum-outline"></a></div>
+    <div class="component-body">
+      <div id="component-detail" class="crop" role="img"></div>
+      <p id="component-description"></p>
+    </div>
+  </div>
+</section>
+<section id="wall-page" class="museum-page" aria-labelledby="wall-title" hidden>
+  <h1 id="wall-title" class="museum-title" tabindex="-1">外墙红外异常</h1>
+  <div class="evidence-meta"><strong>IR-02</strong><span>W-02 侧外墙</span><span class="status">模拟</span></div>
+  <button type="button" class="museum-media evidence-zoom" aria-label="放大当前外墙对照图" aria-pressed="false"><span id="wall-preview" class="crop" role="img"></span></button>
+  <div class="museum-switch" aria-label="外墙对照视图">
+    <button type="button" data-wall-view="wallVisual" aria-pressed="false">可见光</button>
+    <button type="button" data-wall-view="wallHeat" aria-pressed="true">红外</button>
+    <button type="button" data-wall-view="wallBim" aria-pressed="false">BIM</button>
+  </div>
+  <div class="evidence-thumbnails">
+    <button type="button" data-wall-thumb="wallVisual" aria-label="切换到可见光"></button>
+    <button type="button" data-wall-thumb="wallBim" aria-label="切换到 BIM"></button>
+  </div>
+  <button type="button" class="museum-primary" data-locate="wall">模型定位</button>
+  <p class="evidence-caption" id="wall-caption" aria-live="polite"></p>
+</section>
 </main>
 <nav class="archive-nav" aria-label="档案导航">
-<a href="#top"><i class="nav-icon nav-model" aria-hidden="true"></i>建筑档案</a>
-<a href="#findings"><i class="nav-icon nav-findings" aria-hidden="true"></i>病害记录</a>
-<a href="#history"><i class="nav-icon nav-history" aria-hidden="true"></i>体检记录</a>
+<a href="#top"><i class="nav-icon nav-findings" aria-hidden="true"></i>档案</a>
+<a href="#history"><i class="nav-icon nav-history" aria-hidden="true"></i>体检</a>
+<a href="#tour"><i class="nav-icon nav-tour" aria-hidden="true"></i>导览</a>
 </nav>
 <dialog id="detail" class="dialog" aria-labelledby="detail-title">
 <div class="dialog-heading"><div><p class="eyebrow" id="detail-element"></p><h2 id="detail-title"></h2></div><button class="x" type="button" data-close aria-label="关闭">×</button></div>
 <div class="detail-tabs" id="detail-tabs" aria-label="查看对照图"></div>
-<div class="dialog-image"><div id="largePhoto" class="crop" role="img"></div></div>
+<div class="dialog-image"><div id="largePhoto" class="crop" role="img"></div><canvas id="detailModel" role="img" hidden></canvas><span id="evidenceTag" aria-hidden="true" hidden></span></div>
 <p id="detail-caption" class="meta-note"></p>
 <button type="button" id="magnify" class="action outline" aria-pressed="false">再放大</button>
 </dialog>
