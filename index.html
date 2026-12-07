@@ -7,21 +7,21 @@
 <meta name="theme-color" content="#234b40">
 <title>履坦徐氏民居 · 古建慧眼体检档案</title>
 <link rel="stylesheet" href="./archive-ui.css">
-<link rel="stylesheet" href="./heritage-layout.css">
-<link rel="stylesheet" href="./museum-ui.css">
+<link rel="stylesheet" href="./heritage-layout.css?v=2">
+<link rel="stylesheet" href="./museum-ui.css?v=2">
 <script defer src="./scene-v3.js"></script>
 <script defer src="./viewer-v4.js"></script>
-<script defer src="./museum-ui.js"></script>
+<script defer src="./museum-ui.js?v=2"></script>
 </head>
 <body>
-<header class="masthead">
+<header class="masthead" id="top">
 <div class="shell masthead-inner">
 <a class="museum-back" id="back-page" href="#top" aria-label="返回建筑档案" hidden></a>
 <a class="brand" href="#top">古建慧眼</a>
 <button type="button" id="share" class="museum-menu" aria-label="分享档案">···</button>
 </div>
 </header>
-<main class="shell" id="top">
+<main class="shell" id="archive-root">
 <div id="archive-page">
 <div class="stage" id="stage">
 <canvas id="reference" aria-label="当前建筑渲染示意图" role="img"></canvas>
@@ -72,7 +72,7 @@
 </aside>
 </div>
 <div class="lower" id="archive-files">
-<section class="panel archive" id="history" aria-labelledby="history-title">
+<section class="panel archive" id="check-batches" aria-labelledby="history-title">
 <h2 id="history-title">体检记录</h2>
 <div class="timeline-item"><span class="timeline-dot"></span><div><strong>建档与首次检查（演示）</strong><p>S-01 / 大梁 · IR-02 / 侧外墙</p></div><span class="status">待复核</span></div>
 <div class="timeline-item"><span class="timeline-dot pending"></span><div><strong>计划复查</strong><p>时间待安排 · 使用同一编号追加记录</p></div></div>

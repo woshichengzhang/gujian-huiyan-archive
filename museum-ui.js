@@ -11,7 +11,7 @@ const inspectionTitle = document.createElement("h1");
 inspectionTitle.className = "museum-title";
 inspectionTitle.tabIndex = -1;
 inspectionTitle.textContent = "体检记录";
-const inspectionHistory = $("#history");
+const inspectionHistory = $("#check-batches");
 inspectionHistory.querySelector("h2").textContent = "检查批次";
 inspectionPage.append(inspectionTitle, inspectionHistory, $("#findings"));
 

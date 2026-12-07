@@ -17,7 +17,7 @@ body { background: radial-gradient(ellipse at bottom right,#eedfca42,transparent
 .brand small { color: #775a43; margin-top: 5px; font-size: .7rem; }
 .seal { position: absolute; left: 0; top: 50%; transform: translateY(-50%); background: #8e593b; }
 .masthead .action { position: absolute; right: 0; min-height: 42px; background: #fff9f0; color: #6b472f; border-color: #eadbc9; border-radius: 100px; }
-#top { padding-top: 13px; }
+#archive-root { padding-top: 13px; }
 #stage {
   margin-bottom: 13px;
   height: clamp(360px,49vw,583px);
@@ -115,7 +115,7 @@ h1 { font-size: clamp(1.58rem,3.5vw,2.9rem); line-height: 1.15; text-shadow: 0 1
   .masthead-inner { min-height: 58px; }
   .masthead .action { padding: 0 7px; gap: 5px; font-size: .72rem; }
   .masthead .seal { height: 33px; width: 32px; }
-  #top { padding-top: 0; }
+  #archive-root { padding-top: 0; }
   #stage { width: calc(100% + 22px); height: auto; aspect-ratio: 4 / 3; margin: 0 -11px 10px; border: 0; border-radius: 0; }
   #stage.thermal { aspect-ratio: 1.25; }
   #stage.is-orbit { aspect-ratio: auto; height: clamp(258px,73vw,426px); }
