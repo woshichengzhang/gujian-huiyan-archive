@@ -8,16 +8,21 @@ const photo = $("#reference");
 const canvas = $("#model");
 const referenceContext = photo.getContext("2d");
 const assetSheets = {
-  woodPhotoreal: ["S01-photoreal.png",1448,1086,1,1,0],
+  woodPhotoreal: ["S01-angled-exterior.png",1448,1086,1,1,0],
   hallExterior: ["hall-exterior-photoreal.png",1448,1086,1,1,0],
+  bimPreview: ["bim-preview.png",680,480,1,1,0],
   building: ["building-reference.png",1448,1086,2,2,3],
-  beam: ["beam-reference.jpg",1080,720,3,2,1],
+  beamRaw: ["beamRaw-S01.png",608,456,1,1,0],
+  beamCloud: ["beamCloud-S01.png",608,456,1,1,0],
+  beamSection: ["beamSection-S01.png",608,456,1,1,0],
+  beamWire: ["beamWire-S01.png",608,456,1,1,0],
+  beamBim: ["beamBim-S01.png",608,456,1,1,0],
   wall: ["thermal-reference.png",2172,724,3,1,0],
 };
 const crops = {
-  hallRender:["hallExterior",0], hallCut:["building",2],
-  beamVisual:["woodPhotoreal",0], beamRaw:["beam",1], beamCloud:["beam",2],
-  beamSection:["beam",3], beamWire:["beam",4], beamBim:["beam",5],
+  hallRender:["hallExterior",0], hallCut:["building",2], hallCloud:["building",1], hallBim:["bimPreview",0],
+  beamVisual:["woodPhotoreal",0], beamRaw:["beamRaw",0], beamCloud:["beamCloud",0],
+  beamSection:["beamSection",0], beamWire:["beamWire",0], beamBim:["beamBim",0],
   wallVisual:["wall",0], wallHeat:["wall",1], wallBim:["wall",2],
 };
 const images = new Map();
@@ -37,11 +42,12 @@ function fetchImage(file) {
   }
   return images.get(file);
 }
-function showCrop(element,key,wide=false) {
+function showCrop(element,key,ratio=null) {
   const crop = cropBox(key);
   const sheet = fetchImage(crop.file);
   const definition = assetSheets[crops[key][0]];
-  const height = wide ? crop.w/2.55 : crop.h;
+  const targetRatio=ratio===true?2.55:ratio;
+  const height=targetRatio?Math.min(crop.h,crop.w/targetRatio):crop.h;
   const top = crop.y + (crop.h-height)*({wall:.64,woodPhotoreal:.54}[crops[key][0]] ?? .35);
   const widthPercent = definition[1]/crop.w*100;
   const heightPercent = definition[2]/height*100;
@@ -55,13 +61,14 @@ function showCrop(element,key,wide=false) {
 
 const modes = {
   overall: {crop:"hallRender",description:"灰瓦曲顶、木构抬梁与右侧阶梯砖墙",file:"GH001-v3-overall.ifc",pins:{wood:[.63,.411],wall:[.853,.655]}},
-  cut: {description:"右侧揭瓦并剖去上部砖墙，露出檩、椽与抬梁",file:"GH001-v3-cutaway.ifc"},
-  cloud: {description:"彩色点云｜按模型表面模拟多视角采样",file:"GH001-v3-cloud.ply"},
-  thermal: {description:"W-02 右墙｜模拟相对热响应与异常边界",file:"GH001-v3-thermal-wall.glb"},
+  cut: {crop:"hallCut",description:"右侧揭瓦并剖去上部砖墙，露出檩、椽与抬梁",file:"GH001-v3-cutaway.ifc"},
+  cloud: {crop:"hallCloud",description:"彩色点云｜按模型表面模拟多视角采样",file:"GH001-v3-cloud.ply"},
+  bim: {crop:"hallBim",description:"BIM 构件｜查看梁柱与屋架的构造关系",file:"GH001-v3-cutaway.ifc"},
+  thermal: {crop:"wallHeat",pins:{wall:[.75,.65]},description:"W-02 右墙｜模拟相对热响应与异常边界",file:"GH001-v3-thermal-wall.glb"},
 };
 const findings = {
   wood: {title:"S-01 木梁表面伤痕",element:"B-01 · 大梁",zoom:[.57,.53],tabs:[
-    ["beamVisual","木梁外观","照片感示意。S-01 位于 B-01 大梁外侧，靠近柱头。"],
+    ["beamVisual","木梁外观","依据 BIM 构件生成的外观示意。S-01 位于 B-01 大梁外侧，靠近柱头。"],
     ["beamRaw","配准前","同一局部的两组模拟点云采用青蓝与琥珀区分。柱边和梁底显示预设偏移。"],
     ["beamCloud","配准后","配准后在同一镜头下复核梁下缘、柱边及 S-01 标记。"],
     ["beamSection","切片","剖切面垂直于梁轴，穿过模拟伤痕位置。金线标出梁的截面轮廓。"],
@@ -81,7 +88,7 @@ const pointers=new Map();
 let scheduled=false;
 let renderer;
 let rendererError=false;
-const modelSurface=()=>view.display==="orbit" || (view.mode!=="overall" && !rendererError);
+const modelSurface=()=>view.display==="orbit" && !rendererError;
 
 function schedule() {
   if (scheduled) return;
@@ -293,8 +300,13 @@ function createRenderer(target,data,local=false) {
         light=thermal(hot)*(.81+.19*key)*(1.0-.30*masonryLine);
         if(vMaterial==7.) light=vec3(1.,.53,.18);
       }
+      if(uMode==4){
+        vec3 material=vMaterial==1. || vMaterial==2.?vec3(.66,.73,.68):vec3(.79,.82,.76);
+        light=material*(.63+.38*key);
+        if(vMaterial==6.) light=vec3(.70,.40,.17);
+      }
       if(uPrimitive==2){
-        light=vMaterial==7.?vec3(1.,.66,.24):vec3(.85,.66,.38);
+        light=uMode==4?vec3(.255,.355,.312):(vMaterial==7.?vec3(1.,.66,.24):vec3(.85,.66,.38));
       }
       gl_FragColor=vec4(light,uPrimitive==2?.87:1.);
     }`;
@@ -469,10 +481,10 @@ function createRenderer(target,data,local=false) {
     gl.drawArrays(type,0,item.count);
   }
   return {draw(cam,w,h,dpr,state=view) {
-    const mode={overall:0,cut:1,cloud:2,thermal:3}[state.mode];
+    const mode={overall:0,cut:1,bim:4,cloud:2,thermal:3}[state.mode];
     const shadeMode=mode===3 && !state.showHeat ? 0 : mode;
     const bg=state.evidence==="beamWire"?[.066,.085,.095]:
-      [[.78,.76,.70],[.88,.856,.805],[.035,.058,.069],[.103,.051,.151]][shadeMode];
+      [[.78,.76,.70],[.88,.856,.805],[.035,.058,.069],[.103,.051,.151],[.91,.934,.904]][shadeMode];
     gl.viewport(0,0,target.width,target.height);
     gl.clearColor(...bg,1);
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
@@ -498,19 +510,19 @@ function createRenderer(target,data,local=false) {
       gl.depthMask(true);
       return;
     }
-    const mesh=mode===1?cutaway:overall;
+    const mesh=mode===1||mode===4?cutaway:overall;
     gl.enable(gl.POLYGON_OFFSET_FILL);
     gl.polygonOffset(1,1);
     if(state.evidence==="beamWire") gl.colorMask(false,false,false,false);
     render(mesh.mesh,gl.TRIANGLES,0);
     gl.colorMask(true,true,true,true);
     gl.disable(gl.POLYGON_OFFSET_FILL);
-    if(mode===1 && !local) {
+    if((mode===1 || mode===4) && !local) {
       render(mesh.edges,gl.LINES,2);
-      render(cutBoundary,gl.LINES,2);
+      if (mode===1) render(cutBoundary,gl.LINES,2);
     }
     if(local && state.evidence.startsWith("beam")){
-      if(state.evidence==="beamWire") render(outlineBuffer,gl.LINES,2);
+      if(state.evidence==="beamWire" || state.evidence==="beamBim") render(outlineBuffer,gl.LINES,2);
       render(scarLines,gl.LINES,2);
       if(state.evidence==="beamSection"){
         gl.depthMask(false);
@@ -528,6 +540,7 @@ function resetCamera() {
   const presets={
     overall:{yaw:.52,pitch:.17,zoom:.91,focus:home},
     cut:{yaw:.65,pitch:.36,zoom:.93,focus:home},
+    bim:{yaw:.7,pitch:.26,zoom:.97,focus:home},
     cloud:{yaw:.55,pitch:.25,zoom:.945,focus:home},
     thermal:{yaw:1.17,pitch:.105,zoom:2.21,focus:[4.32,1.84,1.40]},
   };
@@ -541,20 +554,19 @@ function refreshViewControls() {
   canvas.tabIndex=orbit && gpu?0:-1;
   canvas.setAttribute("aria-label",orbit?"使用方向键旋转和加减键缩放的三维模型":modes[view.mode].description);
   photo.hidden=gpu;
-  $(".controls").hidden=!orbit;
+  $(".controls").hidden=!gpu;
   stage.classList.toggle("is-orbit",orbit);
-  stage.classList.toggle("technical-fixed",gpu && !orbit);
   for(const button of $$("[data-display]")) button.setAttribute("aria-pressed",String(button.dataset.display===view.display));
   const compare=$("#thermalCompare");
-  compare.hidden=view.mode!=="thermal" || rendererError;
+  compare.hidden=view.mode!=="thermal" || !gpu;
   compare.setAttribute("aria-pressed",String(view.showHeat));
   compare.textContent=view.showHeat?"显示模型原色":"显示红外伪彩";
-  $("#thermalLegend").hidden=view.mode!=="thermal" || !view.showHeat || rendererError;
-  $("#modeProjection").textContent=orbit?"可旋转的三维模型":view.mode==="overall"?"照片感渲染示意":"模型固定视角";
-  $("#view-hint").textContent=orbit?"拖动旋转 · 双指缩放":"点击标记查看局部";
+  $("#thermalLegend").hidden=view.mode!=="thermal" || (gpu && !view.showHeat);
+  $("#modeProjection").textContent=gpu?"可旋转 · 放大 · 复位":"固定视角示意";
+  $("#view-hint").textContent=gpu?"拖动旋转 · 双指缩放":modes[view.mode].pins?"点击标记查看局部":"切换交互模型查看构件";
 }
 function setDisplay(display) {
-  view.display=display;
+  view.display=rendererError?"reference":display;
   if (display==="reference") resetCamera();
   refreshViewControls();
   schedule();
@@ -629,11 +641,54 @@ $("#reset").onclick=resetCamera;
 const detail=$("#detail"), detailPhoto=$("#largePhoto"), magnify=$("#magnify");
 const evidenceCanvas=$("#detailModel"), evidenceTag=$("#evidenceTag");
 const evidenceFrame=detailPhoto.parentElement;
-const evidenceModes={beamRaw:"cloud",beamCloud:"cloud",beamSection:"cut",
+const evidenceComparison=$("#evidenceComparison"), comparisonSplit=$("#comparisonSplit");
+const comparisonLayers={
+  beamRaw:["beamRaw","beamCloud","配准前","配准后"],
+  beamCloud:["beamVisual","beamCloud","外观","点云"],
+  wallHeat:["wallVisual","wallHeat","可见光","热成像"],
+  wallBim:["wallVisual","wallBim","可见光","BIM"],
+};
+const woodGroups=[
+  {name:"外观",layers:["beamVisual"]},
+  {name:"点云对照",layers:["beamCloud","beamRaw"]},
+  {name:"切片与 BIM",layers:["beamSection","beamWire","beamBim"]},
+];
+function updateComparisonSplit() {
+  evidenceComparison.style.setProperty("--split",comparisonSplit.value+"%");
+  comparisonSplit.setAttribute("aria-valuetext",comparisonSplit.value+"% 为"+$("#comparisonLeft").textContent);
+}
+comparisonSplit.addEventListener("input",updateComparisonSplit);
+
+// The synthetic photo and model use the same relative crop scale; align on the scar center.
+function showRegisteredBeam(element,key,originX,originY) {
+  const {file}=cropBox(key);
+  const scale=.82;
+  element.style.backgroundImage='url("./'+file+'")';
+  element.style.backgroundSize=(100/scale)+"% "+(100/scale)+"%";
+  element.style.backgroundPosition=(100*originX/(1-scale))+"% "+(100*originY/(1-scale))+"%";
+}
+
+function showComparison(crop) {
+  const [left,right,leftLabel,rightLabel]=comparisonLayers[crop];
+  if(crop==="beamCloud") {
+    showRegisteredBeam($("#comparisonOverlay"),left,.078,.021);
+    showRegisteredBeam($("#comparisonBase"),right,.088,.100);
+  } else {
+    showCrop($("#comparisonBase"),right,4/3);
+    showCrop($("#comparisonOverlay"),left,4/3);
+  }
+  $("#comparisonLeft").textContent=leftLabel;
+  $("#comparisonRight").textContent=rightLabel;
+  evidenceComparison.setAttribute("role","group");
+  evidenceComparison.setAttribute("aria-label",leftLabel+"与"+rightLabel+"同位对照");
+  updateComparisonSplit();
+}
+const evidenceModes={beamVisual:"cut",wallVisual:"thermal",beamRaw:"cloud",beamCloud:"cloud",beamSection:"cut",
   beamWire:"cut",beamBim:"cut",wallHeat:"thermal",wallBim:"thermal"};
-let detailRenderer,detailState;
+let detailRenderer,detailState,evidenceSelection;
+let evidenceDisplay="reference";
 function drawEvidence() {
-  if(!detail.open || !detailState) return;
+  if(detail.hidden || !detailState || evidenceCanvas.hidden) return;
   const w=evidenceCanvas.clientWidth,h=evidenceCanvas.clientHeight;
   if(!w || !h) return;
   const state=detailState;
@@ -655,6 +710,7 @@ function drawEvidence() {
     evidenceFrame.style.setProperty("--zoom-y",transformY);
   } catch(error) {
     evidenceCanvas.hidden=true;
+    detailState=null;
     evidenceTag.hidden=true;
     detailPhoto.hidden=false;
     showCrop(detailPhoto,state.evidence);
@@ -663,14 +719,25 @@ function drawEvidence() {
   }
 }
 function showEvidence(key,crop,label,copy) {
-  const mode=evidenceModes[crop];
+  const compare=evidenceDisplay==="compare";
+  const mode=evidenceDisplay==="model"?evidenceModes[crop]:null;
   const title=findings[key].title+" · "+label;
   detailPhoto.setAttribute("aria-label",title);
   evidenceCanvas.setAttribute("aria-label",title);
   evidenceTag.hidden=true;
   evidenceCanvas.hidden=!mode;
-  detailPhoto.hidden=Boolean(mode);
-  evidenceFrame.style.aspectRatio=(mode || crop==="beamVisual")?"4 / 3":"1";
+  detailPhoto.hidden=Boolean(mode)||compare;
+  evidenceComparison.hidden=!compare;
+  const {w,h}=cropBox(crop);
+  evidenceFrame.style.aspectRatio=mode||compare?"4 / 3":w+" / "+h;
+  if(compare) {
+    detailState=null;
+    showComparison(crop);
+    $("#detail-caption").textContent=key==="wall"
+      ?"同一墙段对照 · 红外为模拟热响应。"
+      :crop==="beamRaw"?"比较配准前后的梁下缘与柱边。":"同一构件 · 滑动查看伤痕在点云中的位置。";
+    return;
+  }
   $("#detail-caption").textContent=copy;
   if(!mode) {
     detailState=null;
@@ -681,7 +748,7 @@ function showEvidence(key,crop,label,copy) {
   const framing=key==="wood"?
     {yaw:.18,pitch:-.17,roll:-.20,zoom:6.1,focus:[anchor[0]-.04,anchor[1]-.045,anchor[2]-.05]}:
     {yaw:1.31,pitch:.04,zoom:4.2,focus:[anchor[0]-.08,anchor[1]+.26,anchor[2]-.22]};
-  detailState={...framing,mode,key,evidence:crop,showHeat:crop==="wallHeat",copy};
+  detailState={...framing,mode:crop==="beamBim"?"bim":mode,key,evidence:crop,showHeat:crop==="wallHeat",copy};
   requestAnimationFrame(drawEvidence);
 }
 new ResizeObserver(drawEvidence).observe(evidenceFrame);
@@ -691,38 +758,86 @@ function setMagnify(enabled) {
   magnify.setAttribute("aria-pressed",String(enabled));
   magnify.textContent=enabled?"还原图片":"再放大";
 }
-function openFinding(key,tabIndex) {
+function selectEvidence(key,crop,display) {
   const finding=findings[key];
-  $("#detail-title").textContent=finding.title;
+  const layer=finding.tabs.find(item=>item[0]===crop) || finding.tabs[0];
+  if (display) evidenceDisplay=display;
+  else if (evidenceSelection?.layer[0]!==layer[0] && evidenceDisplay!=="model") {
+    evidenceDisplay=comparisonLayers[layer[0]]?"compare":"reference";
+  }
+  if (evidenceDisplay==="compare" && !comparisonLayers[layer[0]]) evidenceDisplay="reference";
+  evidenceSelection={key,layer};
+  const group=key==="wood" ? woodGroups.find(item=>item.layers.includes(layer[0])) : null;
+  for (const tab of $$("#detail-groups button")) {
+    tab.setAttribute("aria-pressed",String(tab.textContent===group?.name));
+  }
+  for (const tab of $$("#detail-tabs button")) {
+    tab.hidden=Boolean(group && !group.layers.includes(tab.dataset.layer));
+    tab.setAttribute("aria-pressed",String(tab.dataset.layer===layer[0]));
+  }
+  $("#detail-tabs").hidden=group?.layers.length===1;
+  syncEvidenceDisplay();
+  evidenceFrame.style.setProperty("--zoom-x",finding.zoom[0]*100+"%");
+  evidenceFrame.style.setProperty("--zoom-y",finding.zoom[1]*100+"%");
+  showEvidence(key,...layer);
+  setMagnify(false);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    for (const old of evidenceFrame.getAnimations()) old.cancel();
+    evidenceFrame.animate([{opacity:.72},{opacity:1}],{duration:160,easing:"ease-out"});
+  }
+}
+
+function openFinding(key,preferredLayer,display,split) {
+  const finding=findings[key];
+  $("#detail-title").textContent=finding.title.replace(/^\S+ /,"");
+  $("#detail-code").textContent=key==="wood"?"S-01":"IR-02";
   $("#detail-element").textContent=finding.element;
-  const tabs=finding.tabs.map(([crop,label,description],index)=>{
+  $("#detail-status").textContent=key==="wood"?"待复核":"模拟";
+  $("#detail-locate").dataset.locate=key;
+  comparisonSplit.value=split!==null && Number.isFinite(Number(split))?split:50;
+  $("#detail-groups").hidden=key!=="wood";
+  $("#detail-groups").replaceChildren(...(key==="wood"?woodGroups.map(group=>{
+    const button=document.createElement("button");
+    button.type="button";
+    button.textContent=group.name;
+    button.onclick=()=>{
+      if(!group.layers.includes(evidenceSelection?.layer[0])) selectEvidence(key,group.layers[0]);
+    };
+    return button;
+  }):[]));
+  $("#detail-tabs").replaceChildren(...finding.tabs.map(([crop,label])=>{
     const tab=document.createElement("button");
     tab.type="button";
     tab.textContent=label;
-    tab.onclick=()=>{
-      for(const item of tabs) item.setAttribute("aria-pressed",String(item===tab));
-      evidenceFrame.style.setProperty("--zoom-x",finding.zoom[0]*100+"%");
-      evidenceFrame.style.setProperty("--zoom-y",finding.zoom[1]*100+"%");
-      showEvidence(key,crop,label,description);
-      setMagnify(false);
-    };
+    tab.dataset.layer=crop;
+    tab.onclick=()=>selectEvidence(key,crop);
     return tab;
-  });
-  $("#detail-tabs").replaceChildren(...tabs);
-  if (!detail.open) detail.showModal();
-  tabs[tabIndex].onclick();
+  }));
+  const crop=preferredLayer || (key==="wall"?"wallHeat":"beamCloud");
+  selectEvidence(key,crop,display || (comparisonLayers[crop]?"compare":"reference"));
 }
-for (const key of Object.keys(pinByRecord)) {
-  pinByRecord[key].onclick = () => {
-    if (key === "wall") location.hash = "wall";
-    else openFinding(key, view.mode === "cloud" ? 2 : view.mode === "cut" ? 5 : 0);
+
+function syncEvidenceDisplay() {
+  for (const choice of $$("[data-evidence-display]")) {
+    choice.hidden=choice.dataset.evidenceDisplay==="compare" && !comparisonLayers[evidenceSelection.layer[0]];
+    choice.setAttribute("aria-pressed",String(choice.dataset.evidenceDisplay===evidenceDisplay));
+  }
+}
+
+for (const choice of $$("[data-evidence-display]")) {
+  choice.onclick=()=>{
+    if (!evidenceSelection || choice.dataset.evidenceDisplay===evidenceDisplay) return;
+    selectEvidence(evidenceSelection.key,evidenceSelection.layer[0],choice.dataset.evidenceDisplay);
+  };
+}
+for (const [key,pin] of Object.entries(pinByRecord)) {
+  pin.onclick=()=>{
+    const layer=key==="wood"?{cloud:"beamCloud",cut:"beamSection",bim:"beamBim"}[view.mode]:"wallHeat";
+    openRecordRoute(key,layer,view.display==="orbit"?"model":null);
   };
 }
 for (const button of $$("[data-open]")) {
-  button.onclick = () => {
-    if (button.dataset.open === "wall") location.hash = "wall";
-    else openFinding("wood", 0);
-  };
+  button.onclick=()=>openRecordRoute(button.dataset.open);
 }
 function locateFinding(key) {
   setMode(key === "wood" ? "cut" : "thermal");
@@ -732,18 +847,14 @@ function locateFinding(key) {
     ? {yaw:.45,pitch:.12,zoom:4.1,focus:[anchor[0]-.12,anchor[1]-.08,anchor[2]]}
     : {yaw:1.32,pitch:.10,zoom:4.15,focus:[anchor[0]-.10,anchor[1]+.12,anchor[2]]};
   Object.assign(view, camera, {record:key});
-  stage.scrollIntoView({block:"start"});
+  stage.scrollIntoView({block:"start",behavior:"instant"});
   schedule();
 }
 for (const button of $$("[data-locate]")) {
-  button.onclick = () => {
-    const key = button.dataset.locate;
-    if (location.hash === "#model-" + key) locateFinding(key);
-    else location.hash = "model-" + key;
-  };
+  button.onclick=()=>openModelRoute(button.dataset.locate);
 }
 magnify.onclick=()=>setMagnify(magnify.getAttribute("aria-pressed")!=="true");
-for(const crop of $$("[data-crop]")) showCrop(crop,crop.dataset.crop,true);
+for(const crop of $$("[data-crop]")) showCrop(crop,crop.dataset.crop,!crop.matches(".report-thumb,.report-sample"));
 
 const sharing=$("#sharing");
 const shareButton=$("#share");
@@ -767,7 +878,7 @@ $("#copyLink").onclick=async()=>{
   }
 };
 for(const button of $$("[data-close]")) button.onclick=()=>button.closest("dialog").close();
-for(const dialog of [detail,sharing]) dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close();});
+sharing.addEventListener("click",event=>{if(event.target===sharing)sharing.close();});
 new ResizeObserver(schedule).observe(stage);
 setMode("overall");
 setDisplay("reference");

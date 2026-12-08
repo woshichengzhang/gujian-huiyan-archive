@@ -1,0 +1,221 @@
+:root {
+  --lacquer: #8c3e35;
+  --lapis: #304968;
+  --bronze-ink: #775231;
+  --paper: #f6efe2;
+  --rim-light: #fff9ed;
+  --glass-shadow-color: #50363025;
+}
+
+body {
+  isolation: isolate;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 100% 18%, #e9d3c3a0, transparent 34rem),
+    radial-gradient(ellipse at 0 60%, #cbd8e4ad, transparent 38rem),
+    linear-gradient(156deg, #fbf4e8, #f1e5d2 58%, #e5e5d9);
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("./painted-timber-ornament.png") center 54% / min(100vw, 850px) auto no-repeat;
+  opacity: .54;
+}
+#archive-root::after { content: none; }
+.archive-title::after { content: none; }
+
+.masthead {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(112deg, #27394f 0%, #1c4639 33%, #1e463a 63%, #513633 100%);
+  border-bottom: 2px solid #bd8b50;
+  box-shadow: 0 2px 0 #c48e5240, 0 5px 17px #43312831;
+}
+.masthead::before {
+  content: "";
+  z-index: -1;
+  position: absolute;
+  inset: 0;
+  background: url("./painted-timber-frieze.png") center 50% / clamp(355px,100vw,780px) auto no-repeat;
+  opacity: .86;
+  pointer-events: none;
+}
+.masthead::after {
+  content: "";
+  z-index: -1;
+  position: absolute;
+  inset: 3px 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d6ab64a0 28%, #d2a36232 50%, #d6ab647c 72%, transparent);
+}
+.masthead-inner { min-height: 71px; }
+.masthead .brand { color: #fff4e1; text-shadow: 0 2px 5px #131e1a, 0 0 14px #172a21; }
+.museum-menu, .museum-back {
+  background: #202f31bf;
+  border: 1px solid #e2b97875;
+  box-shadow: inset 0 1px 0 #f6d9a52a;
+}
+.museum-back { min-height: 42px; min-width: 42px; }
+.masthead :focus-visible { outline-color: #ffe9ae; }
+
+.museum-title, .archive-title h1 { color: #262f31; }
+.museum-title::before, .museum-title::after {
+  border-color: #a57848;
+  background: linear-gradient(90deg, #ad67513d, transparent);
+}
+.museum-title {
+  background: radial-gradient(ellipse at center, #f8f1e7b8 22%, #f8f1e747 56%, transparent 72%);
+}
+.panel, .model {
+  border-color: #fff6e9d9;
+  background: linear-gradient(141deg, #fffcf2ed, #faf2e5cb 62%, #f0e9ded8);
+  box-shadow: 0 8px 21px #523c2b20, inset 0 1px 0 #fffdf3d9;
+}
+.report-jumps a {
+  background: linear-gradient(142deg, #fff9e9ed, #efd1c2cd);
+}
+.report-jumps a+a {
+  background: linear-gradient(147deg, #f4f9f6ee, #d9e3ebcc);
+}
+.report-jumps a+a strong { color: #30486a; }
+.report-overview {
+  background: linear-gradient(138deg, #fff9e6ed, #e4ebd8d9 62%, #d8e2ecd2);
+}
+.report-evidence a { background: #fff7e6da; }
+.report-evidence a+a { background: #eedcebd5; }
+.report-facts dd .status, #detail .evidence-meta .status {
+  color: #692e23;
+  border-color: #c9805f43;
+  background: #f5dcca;
+}
+#detail:has([data-layer=wallHeat]) .evidence-meta .status,
+.report-evidence .report-simulated {
+  color: #513456;
+  border-color: #a477a840;
+  background: #ead7ec;
+}
+
+.modes, .view-switch {
+  border-color: #fffaeabc;
+  background: linear-gradient(122deg, #e6e8dfaa, #e3e8f0a3 57%, #eacdbfa6);
+}
+@supports (backdrop-filter:blur(5px)) {
+  .model, .evidence-panel, .report-overview, .report-evidence {
+    -webkit-backdrop-filter: blur(5px) saturate(1.12);
+    backdrop-filter: blur(5px) saturate(1.12);
+  }
+}
+.modes .mode[aria-pressed=true], .view-switch button[aria-pressed=true] {
+  color: #1b463b;
+  border-color: #fff8e9;
+  background: linear-gradient(148deg, #fffff0e6, #e2edcbe6 62%, #e4d7b7de);
+}
+.modes [data-mode=cloud][aria-pressed=true], .modes [data-mode=bim][aria-pressed=true] {
+  color: #274360;
+  background: linear-gradient(148deg,#fffaf0,#dce8f3);
+}
+.modes [data-mode=thermal][aria-pressed=true] {
+  color: #633b5e;
+  background: linear-gradient(148deg,#fff7ec,#ebd8e7);
+}
+#detail-tabs button { background:linear-gradient(146deg,#fffbeddb,#f0e3d8cf); }
+#detail-groups button[aria-pressed=true], #detail-tabs button[aria-pressed=true] {
+  background: linear-gradient(135deg, #2b6250, #263954);
+  border-color: #3b5d68;
+  color: #fff7e9;
+  box-shadow: inset 0 1px 0 #e5eee44d, 0 3px 8px #30496823;
+}
+#detail:has([data-layer=wallHeat]) #detail-tabs button[aria-pressed=true] {
+  background: linear-gradient(135deg,#6f455a,#583b68);
+  border-color: #79567b;
+}
+.museum-primary {
+  background: linear-gradient(132deg, #2b6250, #273e5a);
+  box-shadow: inset 0 1px 0 #f9e4b753, 0 4px 10px #243c4538;
+}
+.museum-primary:hover { background: linear-gradient(132deg,#326e58,#334966); }
+
+.archive-nav {
+  --active-start: #fcf9e9;
+  --active-end: #d7e7d0;
+  --active-ink: #22463a;
+  --ornament-line: #bd8549;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, #fff4df64, #fbf4e8dc 13%, #fbf4e8ef 22%, #f6f2e2cf 48%, #fbf4e8ef 80%, #fbf4e8dc 87%, #fff4df64),
+    url("./painted-timber-frieze.png") center 71% / 100% auto no-repeat,
+    linear-gradient(150deg, #fffbebe0, #e3e9dce0 43%, #f1dbcee6);
+  border-color: #fff5df;
+  box-shadow: 0 9px 24px #44333b43, inset 0 1px 0 #fffaf1;
+}
+.archive-nav[data-section="history"] {
+  --active-start: #fff3e4;
+  --active-end: #eed3c0;
+  --active-ink: #73362e;
+  --ornament-line: #a55245;
+}
+.archive-nav[data-section="report"] {
+  --active-start: #f9fbfc;
+  --active-end: #cfdeee;
+  --active-ink: #28466c;
+  --ornament-line: #7f8ba0;
+}
+.archive-nav::before {
+  z-index: -1;
+  border-color: #fffbee;
+  background:
+    radial-gradient(ellipse at 20% 7%, #ffffffef, transparent 62%),
+    linear-gradient(141deg, var(--active-start), var(--active-end) 75%);
+  box-shadow: 0 3px 11px var(--glass-shadow-color), inset 0 1px 0 #fffef4;
+  transition: transform .47s cubic-bezier(.2,.77,.24,1.075), background .25s ease, box-shadow .3s ease;
+}
+.archive-nav a {
+  z-index: 1;
+  min-height: 54px;
+  color: #403b33;
+  text-shadow: 0 1px 1px #fffdf5;
+}
+.archive-nav a::before, .archive-nav a::after {
+  content: "";
+  position: absolute;
+  top: 15px;
+  width: 4px;
+  height: 4px;
+  border: 1px solid var(--ornament-line);
+  transform: rotate(45deg);
+  box-shadow: 0 0 0 2px #fff4d974;
+  pointer-events: none;
+}
+.archive-nav a::before { left: calc(50% - 23px); }
+.archive-nav a::after, .archive-nav a[aria-current=page]::after {
+  display:block; right:calc(50% - 23px); width:4px; height:4px; border-radius:0; background:transparent;
+}
+.archive-nav a[aria-current=page] { color: var(--active-ink); }
+.archive-nav a:focus-visible { outline-offset: -4px; }
+.archive-nav .nav-glint {
+  position: absolute;
+  left: calc(5px + (100% - 10px) / 3 * var(--tab-index));
+  width: calc((100% - 10px) / 7);
+  inset-block: 5px;
+  opacity: 0;
+  background: linear-gradient(114deg,transparent 12%,#f7dfa22a 33%,#fffef5c9 50%,#d5eff258 62%,transparent 80%);
+  border-radius: 17px;
+  pointer-events: none;
+  z-index: 0;
+}
+:focus-visible { outline-color: #8d542c; }
+
+@media (min-width: 720px) {
+  body::before { background-size: min(100vw, 1100px) auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .archive-nav::before { transition: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .panel, .model, .report-jumps a { background:#fff8ec; backdrop-filter:none; -webkit-backdrop-filter:none; }
+  .archive-nav { background:#f8efe1; }
+}
